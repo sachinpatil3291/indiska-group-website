@@ -34,7 +34,7 @@ export default function BrowsePage() {
   const [location, setLocation] = useState("");
   const [sortBy, setSortBy] = useState("recommended");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [, setFavorites] = useState<Set<string>>(new Set());
   const [filters, setFilters] = useState<{
     payRateMin?: number;
     payRateMax?: number;

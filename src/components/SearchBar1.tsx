@@ -124,11 +124,13 @@ export default function SearchBar1({
               },
             }}
             MenuProps={{
-              PaperProps: {
-                sx: {
-                  borderRadius: "12px",
-                  mt: 1,
-                  boxShadow: "0 8px 30px rgba(0,0,0,0.12)",
+              slotProps: {
+                paper: {
+                  sx: {
+                    borderRadius: "12px",
+                    mt: 1,
+                    boxShadow: "0 8px 30px rgba(0,0,0,0.12)",
+                  },
                 },
               },
             }}

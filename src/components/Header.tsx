@@ -409,7 +409,7 @@ export default function Header() {
         anchor="right"
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
-        PaperProps={{ sx: { width: "100%", maxWidth: 380 } }}
+        slotProps={{ paper: { sx: { width: "100%", maxWidth: 380 } } }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", p: 2 }}>
           <Typography variant="h6" sx={{ fontWeight: 700 }}>Menu</Typography>
@@ -420,7 +420,7 @@ export default function Header() {
           {Object.entries(megaMenuData).map(([key, data]) => (
             <Box key={key}>
               <ListItemButton onClick={() => setMobileExpanded(mobileExpanded === key ? null : key)}>
-                <ListItemText primary={key} primaryTypographyProps={{ fontWeight: 600 }} />
+                <ListItemText primary={key} slotProps={{ primary: { sx: { fontWeight: 600 } } }} />
                 {mobileExpanded === key ? <ExpandLess /> : <ExpandMore />}
               </ListItemButton>
               <Collapse in={mobileExpanded === key}>
@@ -434,8 +434,7 @@ export default function Header() {
                       <ListItemText
                         primary={item.title}
                         secondary={item.desc}
-                        primaryTypographyProps={{ fontSize: "0.9rem", fontWeight: 500 }}
-                        secondaryTypographyProps={{ fontSize: "0.8rem" }}
+                        slotProps={{ primary: { sx: { fontSize: "0.9rem", fontWeight: 500 } }, secondary: { sx: { fontSize: "0.8rem" } } }}
                       />
                     </ListItemButton>
                   ))}
@@ -452,7 +451,7 @@ export default function Header() {
               key={item.label}
               onClick={() => { navigate(item.href); setMobileOpen(false); }}
             >
-              <ListItemText primary={item.label} primaryTypographyProps={{ fontWeight: 600 }} />
+              <ListItemText primary={item.label} slotProps={{ primary: { sx: { fontWeight: 600 } } }} />
             </ListItemButton>
           ))}
         </List>
