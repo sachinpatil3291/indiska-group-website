@@ -15,7 +15,10 @@
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5174)",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5180)",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5175)",
-      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5176)"
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5176)",
+      "Bash(gh auth *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
     ],
     "additionalDirectories": [
       "C:\\Users\\H812526\\Personal_Workspace\\Projects\\book-my-expert\\node_modules\\@mui"
