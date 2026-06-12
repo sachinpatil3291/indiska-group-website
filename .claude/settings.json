@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(npx rimraf *)",
+      "Bash(node -e \"require\\('@mui/material'\\); console.log\\('MUI OK'\\)\")",
+      "Bash(node -e \"require\\('@emotion/react'\\); console.log\\('Emotion OK'\\)\")",
+      "Bash(node -e \"console.log\\(require\\('@mui/material/package.json'\\).version\\)\")",
+      "Bash(node -e \"try { require\\('@mui/material/Grid'\\); console.log\\('Grid works'\\) } catch\\(e\\) { console.log\\('Grid fail:', e.message\\) }\")",
+      "Bash(node -e \"try { require\\('@mui/material/Grid2'\\); console.log\\('Grid2 works'\\) } catch\\(e\\) { console.log\\('Grid2 fail'\\) }\")",
+      "Bash(node -e \"const m = require\\('@mui/material'\\); console.log\\('Grid' in m, 'Grid2' in m, 'Unstable_Grid2' in m\\)\")",
+      "Bash(node -e \"try { require\\('@mui/icons-material'\\); console.log\\('Icons OK'\\) } catch\\(e\\) { console.log\\('Icons FAIL'\\) }\")",
+      "Bash(rm -rf node_modules/@mui/icons-material 2>/dev/null; npm install @mui/icons-material 2>&1 | tail -5)",
+      "Bash(tasklist)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5174)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5180)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5175)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5176)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\H812526\\Personal_Workspace\\Projects\\book-my-expert\\node_modules\\@mui"
+    ]
+  }
+}
