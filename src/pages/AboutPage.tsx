@@ -33,11 +33,52 @@ const fadeUp = {
 
 const GREEN = "#0d9488";
 
-const stats = [
-  { value: "500+", label: "Engineers" },
-  { value: "200+", label: "Clients" },
-  { value: "35+", label: "Countries" },
-  { value: "8+", label: "Years" },
+const techStack = [
+  {
+    category: "Frontend",
+    techs: [
+      { name: "React", color: "#61DAFB" },
+      { name: "Next.js", color: "#fff" },
+      { name: "TypeScript", color: "#3178C6" },
+      { name: "Tailwind CSS", color: "#06B6D4" },
+    ],
+  },
+  {
+    category: "Backend",
+    techs: [
+      { name: "Node.js", color: "#339933" },
+      { name: "Python", color: "#3776AB" },
+      { name: "Java", color: "#ED8B00" },
+      { name: "Go", color: "#00ADD8" },
+    ],
+  },
+  {
+    category: "Cloud & DevOps",
+    techs: [
+      { name: "AWS", color: "#FF9900" },
+      { name: "Azure", color: "#0078D4" },
+      { name: "Docker", color: "#2496ED" },
+      { name: "Kubernetes", color: "#326CE5" },
+    ],
+  },
+  {
+    category: "AI / ML",
+    techs: [
+      { name: "TensorFlow", color: "#FF6F00" },
+      { name: "PyTorch", color: "#EE4C2C" },
+      { name: "OpenAI", color: "#fff" },
+      { name: "LangChain", color: "#1C3C3C" },
+    ],
+  },
+  {
+    category: "Data & Analytics",
+    techs: [
+      { name: "PostgreSQL", color: "#4169E1" },
+      { name: "MongoDB", color: "#47A248" },
+      { name: "Redis", color: "#DC382D" },
+      { name: "Kafka", color: "#fff" },
+    ],
+  },
 ];
 
 const coreValues = [
@@ -104,7 +145,8 @@ export default function AboutPage() {
             <Typography
               variant="h2"
               sx={{
-                fontWeight: 800,
+                fontFamily: '"DM Sans", sans-serif',
+                fontWeight: 900,
                 fontSize: { xs: "2.25rem", md: "3.25rem" },
                 lineHeight: 1.15,
                 color: "#0f172a",
@@ -116,8 +158,9 @@ export default function AboutPage() {
             <Typography
               variant="h6"
               sx={{
+                fontFamily: '"DM Sans", sans-serif',
                 color: "grey.600",
-                fontWeight: 400,
+                fontWeight: 500,
                 fontSize: { xs: "1.05rem", md: "1.25rem" },
                 lineHeight: 1.7,
                 maxWidth: 600,
@@ -132,39 +175,105 @@ export default function AboutPage() {
         </Container>
       </Box>
 
-      {/* Stats Bar */}
-      <Box sx={{ bgcolor: GREEN, py: { xs: 4, md: 5 } }}>
+      {/* Technologies */}
+      <Box sx={{ bgcolor: GREEN, py: { xs: 5, md: 6 } }}>
         <Container maxWidth="lg">
-          <Grid container spacing={4} sx={{ textAlign: "center" }}>
-            {stats.map((stat, i) => (
-              <Grid key={stat.label} size={{ xs: 6, md: 3 }}>
+          <MotionBox
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            custom={0}
+            sx={{ textAlign: "center", mb: 5 }}
+          >
+            <Chip
+              label="Tech Stack"
+              sx={{
+                mb: 2,
+                bgcolor: "rgba(255,255,255,0.2)",
+                color: "#fff",
+                fontWeight: 600,
+                fontSize: "0.85rem",
+                border: "1px solid rgba(255,255,255,0.3)",
+              }}
+            />
+            <Typography
+              variant="h3"
+              sx={{
+                fontWeight: 800,
+                fontSize: { xs: "1.85rem", md: "2.5rem" },
+                color: "#fff",
+              }}
+            >
+              Technologies We Work With
+            </Typography>
+          </MotionBox>
+          <Grid container spacing={3}>
+            {techStack.map((group, gi) => (
+              <Grid key={group.category} size={{ xs: 12, sm: 6, md: 2.4 }}>
                 <MotionBox
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
                   variants={fadeUp}
-                  custom={i}
+                  custom={gi}
                 >
                   <Typography
                     sx={{
-                      fontWeight: 800,
-                      fontSize: { xs: "2rem", md: "2.75rem" },
-                      color: "#fff",
-                      lineHeight: 1.2,
+                      color: "rgba(255,255,255,0.7)",
+                      fontWeight: 700,
+                      fontSize: "0.75rem",
+                      textTransform: "uppercase",
+                      letterSpacing: 1.5,
+                      mb: 2,
                     }}
                   >
-                    {stat.value}
+                    {group.category}
                   </Typography>
-                  <Typography
-                    sx={{
-                      color: "rgba(255,255,255,0.85)",
-                      fontWeight: 500,
-                      fontSize: "1rem",
-                      mt: 0.5,
-                    }}
+                  <Box
+                    sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}
                   >
-                    {stat.label}
-                  </Typography>
+                    {group.techs.map((tech) => (
+                      <Box
+                        key={tech.name}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 1.5,
+                          px: 2,
+                          py: 1.25,
+                          borderRadius: 2,
+                          bgcolor: "rgba(255,255,255,0.12)",
+                          border: "1px solid rgba(255,255,255,0.2)",
+                          transition: "all 0.25s ease",
+                          "&:hover": {
+                            bgcolor: "rgba(255,255,255,0.22)",
+                            borderColor: "rgba(255,255,255,0.4)",
+                            transform: "translateX(4px)",
+                          },
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            width: 8,
+                            height: 8,
+                            borderRadius: "50%",
+                            bgcolor: tech.color,
+                            flexShrink: 0,
+                          }}
+                        />
+                        <Typography
+                          sx={{
+                            color: "rgba(255,255,255,0.85)",
+                            fontSize: "0.9rem",
+                            fontWeight: 500,
+                          }}
+                        >
+                          {tech.name}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Box>
                 </MotionBox>
               </Grid>
             ))}
@@ -237,14 +346,13 @@ export default function AboutPage() {
                 lineHeight: 1.85,
               }}
             >
-              Today, Indiska Technologies serves over 100 clients across 10+
-              countries, with engineering centers in Pune and Mumbai. From
-              AI-powered platforms to cloud-native architectures, we help
-              organizations of every size navigate digital transformation with
-              confidence. Our team of 500+ engineers brings together diverse
-              perspectives and deep domain expertise, making us the technology
-              partner of choice for companies that refuse to settle for anything
-              less than exceptional.
+              Today, Indiska Technologies have engineering centers in Pune and
+              Mumbai. From AI-powered platforms to cloud-native architectures,
+              we help organizations of every size navigate digital
+              transformation with confidence. Our team of engineers brings
+              together diverse perspectives and deep domain expertise, making us
+              the technology partner of choice for companies that refuse to
+              settle for anything less than exceptional.
             </Typography>
           </MotionBox>
         </Container>
